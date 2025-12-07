@@ -7,10 +7,29 @@ final class TrackersViewController: UIViewController {
         let button = UIButton(type: .custom)
         let customImage = UIImage(named: "plus_button")
         button.setImage(customImage, for: .normal)
-        print("✅ Используем кастомную иконку '+'")
+        
         button.addTarget(self, action: #selector(plusButtonTapped), for: .touchUpInside)
         
         button.frame = CGRect(x: 0, y: 0, width: 42, height: 42)
+        return button
+    }()
+    
+    private let dateButton: UIButton = {
+        let button = UIButton()
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd.MM.yy"
+        let currentDate = formatter.string(from: Date())
+        
+        button.setTitle(currentDate, for: .normal)
+        button.setTitleColor(.ypBlackIOS, for: .normal)
+        button.backgroundColor = UIColor(resource: .ypBackgroundIOS)
+        button.layer.cornerRadius = 8
+        
+        button.layer.masksToBounds = true
+        button.clipsToBounds = true       
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 17, weight: .regular)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        
         return button
     }()
     
@@ -19,7 +38,6 @@ final class TrackersViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .ypWhiteIOS
         setupTitle()
-        print("🎉 Экран загрузился!")
     }
     
     private func setupTitle() {
@@ -30,25 +48,25 @@ final class TrackersViewController: UIViewController {
             .font: UIFont.systemFont(ofSize: 34, weight: .bold)
         ]
         
-        setupPlusButton()
-        
-        print("✅ Заголовок 'Трекеры' настроен")
+        setupNavigationButtons()
     }
     
-    private func setupPlusButton() {
-           // Создаем UIBarButtonItem из нашей кнопки
-           let plusBarButton = UIBarButtonItem(customView: plusButton)
-           
-           // Размещаем СЛЕВА в Navigation Bar
-           navigationItem.leftBarButtonItem = plusBarButton
-           
-           print("✅ Кнопка '+' добавлена слева")
-       }
-       
-       // 4. Действие при нажатии на кнопку "+" (НОВЫЙ КОД!)
-       @objc private func plusButtonTapped() {
-           print("➕ Кнопка '+' нажата!")
-           // Позже здесь откроем экран создания трекера
-       }
+    private func setupNavigationButtons() {
+        let plusBarButton = UIBarButtonItem(customView: plusButton)
+        navigationItem.leftBarButtonItem = plusBarButton
+        
+        let dateBarButton = UIBarButtonItem(customView: dateButton)
+        navigationItem.rightBarButtonItem = dateBarButton
+        
+        NSLayoutConstraint.activate([
+            dateButton.widthAnchor.constraint(equalToConstant: 77),
+            dateButton.heightAnchor.constraint(equalToConstant: 34)
+        ])
+        
+        print("✅ Кнопки навигации добавлены")
+    }
+    
+    @objc private func plusButtonTapped() {
+    }
 }
 
